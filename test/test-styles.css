@@ -1,0 +1,328 @@
+/* Test Environment Styles */
+/* Required for UI tests to render correctly */
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    padding: 20px;
+}
+
+.console-panel {
+    position: fixed;
+    right: 10px;
+    top: 80px;
+    width: 280px;
+    background-color: #2a2a2a;
+    border-left: 1px solid #444;
+    z-index: 100;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 12px;
+    color: #ddd;
+    border-radius: 4px;
+}
+
+.console-header {
+    padding: 10px;
+    background-color: #333;
+    border-bottom: 1px solid #444;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: move;
+}
+
+.console-title {
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+.console-controls {
+    display: flex;
+    gap: 5px;
+}
+
+.console-toggle {
+    padding: 3px 8px;
+    font-size: 12px;
+    background-color: #444;
+    border: 1px solid #555;
+    color: #aaa;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.console-content {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.console-section {
+    border-bottom: 1px solid #444;
+}
+
+.section-header {
+    padding: 8px 10px;
+    background-color: #333;
+    cursor: pointer;
+    user-select: none;
+}
+
+.section-header:hover {
+    background-color: #3a3a3a;
+}
+
+.section-header.expanded {
+    background-color: #3a3a3a;
+}
+
+.section-content {
+    padding: 8px 10px;
+}
+
+/* Elevator items */
+.elevator-item {
+    margin-bottom: 8px;
+    padding: 8px;
+    background-color: #333;
+    border-radius: 4px;
+}
+
+.elevator-summary {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.elevator-name {
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+.elevator-direction i {
+    font-size: 14px;
+}
+
+.elevator-direction.up i {
+    color: #4CAF50;
+}
+
+.elevator-direction.down i {
+    color: #f44336;
+}
+
+.elevator-direction.none i {
+    color: #666;
+}
+
+.elevator-floor,
+.elevator-load {
+    color: #888;
+    font-size: 11px;
+}
+
+.elevator-details {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #444;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.detail-label {
+    color: #888;
+}
+
+.detail-value {
+    color: #ddd;
+}
+
+/* Stats */
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid #333;
+}
+
+.stat-label {
+    color: #888;
+}
+
+.stat-value {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.no-data {
+    color: #888;
+    font-size: 12px;
+    text-align: center;
+    padding: 10px;
+    font-style: italic;
+}
+
+/* Tutorial panel */
+.tutorial-panel {
+    display: none;
+    position: fixed;
+    left: 10px;
+    top: 80px;
+    width: 320px;
+    max-height: calc(100vh - 100px);
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    z-index: 500;
+    overflow: hidden;
+}
+
+.tutorial-panel .tutorial-header {
+    padding: 12px 16px;
+    background-color: #4CAF50;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tutorial-panel .tutorial-title {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.tutorial-panel .tutorial-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.tutorial-body {
+    padding: 0;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+}
+
+.tutorial-progress-bar {
+    height: 4px;
+    background-color: #e0e0e0;
+}
+
+.tutorial-progress-fill {
+    height: 100%;
+    background-color: #4CAF50;
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.tutorial-content {
+    padding: 16px;
+    color: #555;
+    line-height: 1.6;
+}
+
+.tutorial-step-title {
+    margin: 0 0 10px 0;
+    color: #333;
+    font-size: 16px;
+}
+
+.tutorial-step-content {
+    margin: 0 0 12px 0;
+    color: #666;
+}
+
+.tutorial-step-instruction {
+    padding: 10px 12px;
+    background-color: #fff3e0;
+    border-left: 3px solid #ff9800;
+    border-radius: 4px;
+    color: #e65100;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.tutorial-code-block {
+    margin-top: 12px;
+    padding: 12px;
+    background-color: #2d2d2d;
+    border-radius: 4px;
+    overflow-x: auto;
+}
+
+.tutorial-code-block pre {
+    margin: 0;
+}
+
+.tutorial-code-block code {
+    font-family: Consolas, Monaco, monospace;
+    font-size: 12px;
+    color: #f8f8f2;
+}
+
+.tutorial-footer {
+    padding: 12px 16px;
+    background-color: #f5f5f5;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tutorial-prev,
+.tutorial-next {
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+.tutorial-prev:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.tutorial-step-info {
+    color: #888;
+    font-size: 12px;
+}
+
+/* Log entries */
+.log-entry {
+    padding: 4px 0;
+    border-bottom: 1px solid #333;
+    font-size: 11px;
+    word-break: break-all;
+}
+
+.log-time {
+    color: #666;
+    margin-right: 5px;
+}
+
+.log-level {
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.log-level-info {
+    color: #4CAF50;
+}
+
+.log-level-warning {
+    color: #FF9800;
+}
+
+.log-level-error {
+    color: #f44336;
+}
+
+.log-message {
+    color: #ccc;
+}

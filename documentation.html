@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Elevator Saga - help and API documentation</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="font-awesome-4.1-1.0/css/font-awesome.min.css" type="text/css" media="all">
+    <link href='//fonts.googleapis.com/css?family=Oswald:400,700,300' rel='stylesheet' type='text/css'>
+    <link rel="stylesheet" href="style.css" type="text/css" media="all">
+
+    <link rel="stylesheet" href="libs/highlight/styles/default.css" type="text/css" media="all">
+    <link rel="stylesheet" href="libs/highlight/styles/solarized_light.css" type="text/css" media="all">
+
+    <script type="text/javascript" src="libs/highlight/highlight.pack.js"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+</head>
+
+<body>
+    <div class="container" style="width: 960px">
+        <div class="header">
+            <h1>Elevator Saga <em class="emphasis-color">帮助和 API 文档</em></h1>
+        </div>
+
+        <div class="help">
+            <h2>关于游戏</h2>
+            <p>
+                这是一个编程游戏！<br>
+                你的任务是通过编写 <a href="https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide">JavaScript</a>
+                程序来控制电梯的运行。
+            </p>
+            <p>
+                目标是高效地运送乘客。<br>
+                根据你的表现，你可以挑战更难的关卡。<br>
+                只有最优秀的程序才能完成所有挑战。
+            </p>
+
+            <h2>怎么玩</h2>
+            <p>
+                在游戏视图下方的输入窗口中输入你的代码，然后点击 <span class="emphasis-color">应用</span> 按钮开始挑战。<br>
+                你可以通过点击 <i class="fa fa-plus emphasis-color"></i> 和 <i class="fa fa-minus emphasis-color"></i>
+                按钮来增加或减少时间速度。
+            </p>
+            <p>
+                如果你的程序包含错误，你可以使用浏览器中的开发者工具来进行调试。
+                如果你想重新开始编写代码，点击 <span class="emphasis-color">重置</span> 按钮。这将把代码恢复到一个可工作但简单的实现。<br>
+                如果你有喜欢的文本编辑器，比如 <a href="http://www.sublimetext.com/">Sublime Text</a>，可以随意在其中编辑代码，然后粘贴到游戏编辑器中。<br>
+                你的代码会自动保存在本地存储中，所以不用担心——如果你不小心关闭了浏览器，它不会丢失。
+            </p>
+            <h2>基础</h2>
+            <p>
+                你的代码必须声明一个包含至少两个函数 <span class="emphasis-color">init</span> 和 <span class="emphasis-color">update</span>
+                的对象。像这样：
+            </p>
+            <div>
+                <pre><code>{
+    init: function(elevators, floors) {
+        // 对电梯和楼层做点什么，它们都是对象数组
+    },
+    update: function(dt, elevators, floors) {
+        // 对电梯和楼层做更多的事情
+        // dt 是自上次调用 update 以来经过的游戏秒数
+    }
+}</code></pre>
+            </div>
+            <p>这些函数将在挑战期间被游戏调用。<br>
+                <span class="emphasis-color">init</span> 将在挑战开始时调用，而 <span class="emphasis-color">update</span>
+                将在挑战期间重复调用。
+            </p>
+            <p>
+                通常你会把大部分代码放在 <span class="emphasis-color">init</span> 函数中，用于设置事件监听器和逻辑。
+            </p>
+            <h2>代码示例</h2>
+            <h3>如何控制电梯</h3>
+            <dl>
+                <dt>
+                    <pre><code>elevator.goToFloor(1);</code></pre>
+                </dt>
+                <dd>告诉电梯在完成其他任务（如果有）后移动到 1 楼。注意，如果电梯已经在队列中要去那层楼，这将没有任何效果。</dd>
+                <dt>
+                    <pre><code>if(elevator.currentFloor() > 2) { ... }</code></pre>
+                </dt>
+                <dd>调用 currentFloor 获取电梯当前所在的楼层号。注意，这是一个四舍五入的数字，并不一定意味着电梯处于停止状态。</dd>
+            </dl>
+            <h3>监听事件</h3>
+            <p>可以监听事件，例如停在楼层时，或按钮被按下时。</p>
+            <dl>
+                <dt>
+                    <pre><code>elevator.on("idle", function() { elevator.goToFloor(0); });</code></pre>
+                </dt>
+                <dd>监听电梯发出的 "idle" 事件，当任务队列已空且电梯无事可做时触发。在这个例子中，我们告诉它移动到 0 楼。</dd>
+                <dt>
+                    <pre><code>elevator.on("floor_button_pressed", function(floorNum) { ... } );</code></pre>
+                </dt>
+                <dd>监听 "floor_button_pressed" 事件，当乘客在电梯内按下按钮时触发。这表明乘客想去那层楼。</dd>
+                <dt>
+                    <pre><code>floor.on("up_button_pressed", function() { ... } );</code></pre>
+                </dt>
+                <dd>监听 "up_button_pressed" 事件，当乘客在他们等待的楼层按下向上按钮时触发。这表明乘客想去另一层楼。</dd>
+            </dl>
+
+            <h2 id="docs">API 文档</h2>
+            <h3>Elevator (电梯) 对象</h3>
+            <table class="doctable">
+                <thead>
+                    <th width="150">属性</th>
+                    <th width="90">类型</th>
+                    <th width="190">说明</th>
+                    <th width="*">示例</th>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>goToFloor</td>
+                        <td>function</td>
+                        <td><small>将电梯排队到指定楼层。如果第二个参数指定为 true，电梯将直接去那层楼，然后再去其他排队的楼层。</small></td>
+                        <td>
+                            <pre><code>elevator.goToFloor(3); // 在其他事情之后做
+elevator.goToFloor(2, true); // 在其他事情之前做</code></pre>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>stop</td>
+                        <td>function</td>
+                        <td><small>清除目的地队列并在电梯移动时停止电梯。注意，通常不需要停止电梯——这是为具有中途重新调度逻辑的高级解决方案准备的。另外，注意电梯可能不会停在楼层，所以乘客不会出来。</small>
+                        </td>
+                        <td>
+                            <pre><code>elevator.stop();</code></pre>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>currentFloor</td>
+                        <td>function</td>
+                        <td><small>获取电梯当前所在的楼层号。</small></td>
+                        <td>
+                            <pre><code>if(elevator.currentFloor() === 0) {
+    // 做点特别的事？
+}</code></pre>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>goingUpIndicator</td>
+                        <td>function</td>
+                        <td><small>获取或设置向上指示灯，这将影响停在楼层时的乘客行为。</small></td>
+                        <td>
+                            <pre><code>if(elevator.goingUpIndicator()) {
+    elevator.goingDownIndicator(false);
+}</code></pre>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>goingDownIndicator</td>
+                        <td>function</td>
+                        <td><small>获取或设置向下指示灯，这将影响停在楼层时的乘客行为。</small></td>
+                        <td>
+                            <pre><code>if(elevator.goingDownIndicator()) {
+    elevator.goingUpIndicator(false);
+}</code></pre>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>maxPassengerCount</td>
+                        <td>function</td>
+                        <td><small>获取电梯同时能容纳的最大乘客数。</small></td>
+                        <td>
+                            <pre><code>if(elevator.maxPassengerCount() > 5) {
+    // 用这个电梯做点特别的事，因为它很大
+}</code></pre>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>loadFactor</td>
+                        <td>function</td>
+                        <td><small>获取电梯的负载因子。0 表示空，1 表示满。随乘客体重变化——不是精确的测量。</small></td>
+                        <td>
+                            <pre><code>if(elevator.loadFactor() < 0.4) {
+    // 也许用这个电梯，因为它还没满？
+}</code></pre>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>destinationDirection</td>
+                        <td>function</td>
+                        <td><small>获取电梯当前将要移动的方向。可以是 "up"（上）、"down"（下）或 "stopped"（停止）。</small></td>
+                    </tr>
+                    <tr>
+                        <td>destinationQueue</td>
+                        <td>array</td>
+                        <td><small>当前的目的地队列，意味着电梯计划去的楼层号。如果需要，可以修改和清空。注意你需要调用 checkDestinationQueue() 才能使更改立即生效。</small>
+                        </td>
+                        <td>
+                            <pre><code>elevator.destinationQueue = [];
+elevator.checkDestinationQueue();</code></pre>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>checkDestinationQueue</td>
+                        <td>function</td>
+                        <td><small>检查目的地队列是否有新的目的地。注意，只有在你显式修改目的地队列时才需要调用此函数。</small></td>
+                        <td>
+                            <pre><code>elevator.checkDestinationQueue();</code></pre>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>getPressedFloors</td>
+                        <td>function</td>
+                        <td><small>获取当前按下的楼层号数组。</small></td>
+                        <td>
+                            <pre><code>if(elevator.getPressedFloors().length > 0) {
+    // 也许先去某个选定的楼层？
+}</code></pre>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="doctable">
+                <thead>
+                    <th width="150">事件</th>
+                    <th width="280">说明</th>
+                    <th>示例</th>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>idle</td>
+                        <td><small>当电梯完成所有任务且不做任何事情时触发。</small></td>
+                        <td>
+                            <pre><code>elevator.on("idle", function() { ... });</code></pre>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>floor_button_pressed</td>
+                        <td><small>当乘客在电梯内按下按钮时触发。</small></td>
+                        <td>
+                            <pre><code>elevator.on("floor_button_pressed", function(floorNum) {
+    // 也许告诉电梯去那层楼？
+})</code></pre>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>passing_floor</td>
+                        <td><small>在电梯即将经过楼层前触发。这是决定是否停在那层楼的好时机。注意，此事件不会针对目标楼层触发。方向是 "up" 或 "down"。</small></td>
+                        <td>
+                            <pre><code>elevator.on("passing_floor", function(floorNum, direction) { ... });</code></pre>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>stopped_at_floor</td>
+                        <td><small>当电梯到达楼层时触发。</small></td>
+                        <td>
+                            <pre><code>elevator.on("stopped_at_floor", function(floorNum) {
+    // 也许决定接下来去哪里？
+})</code></pre>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <h3>Floor (楼层) 对象</h3>
+            <table class="doctable">
+                <thead>
+                    <th width="150">属性</th>
+                    <th width="90">类型</th>
+                    <th width="190">说明</th>
+                    <th width="*">示例</th>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>floorNum</td>
+                        <td>function</td>
+                        <td><small>获取楼层对象的楼层号。</small></td>
+                        <td>
+                            <pre><code>if(floor.floorNum() > 3) { ... }</code></pre>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="doctable">
+                <thead>
+                    <th width="150">事件</th>
+                    <th width="280">说明</th>
+                    <th>示例</th>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>up_button_pressed</td>
+                        <td><small>当有人在楼层按下向上按钮时触发。注意，如果乘客未能进入电梯，他们会再次按下按钮。</small></td>
+                        <td>
+                            <pre><code>floor.on("up_button_pressed", function() {
+    // 也许告诉电梯去这层楼？
+})</code></pre>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>down_button_pressed</td>
+                        <td><small>当有人在楼层按下向下按钮时触发。注意，如果乘客未能进入电梯，他们会再次按下按钮。</small></td>
+                        <td>
+                            <pre><code>floor.on("down_button_pressed", function() {
+    // 也许告诉电梯去这层楼？
+})</code></pre>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date(); a = s.createElement(o),
+                m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+        ga('create', 'UA-56810935-1', 'auto');
+        ga('send', 'pageview');
+    </script>
+</body>
+
+</html>
